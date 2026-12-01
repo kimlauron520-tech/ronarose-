@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff0f5">
+  <title>Happy 23rd Monthsary, Baby Ko! ♡</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="floating-hearts" aria-hidden="true"></div>
+  <main>
+    <section class="welcome" id="welcome">
+      <div class="welcome-inner">
+        <p class="eyebrow">A little surprise made with love</p>
+        <h1>Happy 23rd Monthsary,<br><span>Baby Ko! ♡</span></h1>
+        <p class="welcome-copy">For my beautiful Rona Rose,<br>there's something special waiting for you.</p>
+
+        <button class="envelope-button" id="openEnvelope" aria-label="Open your love letter">
+          <span class="envelope" id="envelope">
+            <span class="letter-peek">For my baby ko</span>
+            <span class="envelope-back"></span>
+            <span class="envelope-paper"></span>
+            <span class="envelope-flap"></span>
+            <span class="envelope-front"></span>
+            <span class="wax-seal">♥</span>
+          </span>
+        </button>
+        <p class="tap-hint" id="tapHint">Tap the envelope to open your surprise 💌</p>
+        <p class="from-line">With all my love, Kim Wendelle Arellano</p>
+      </div>
+    </section>
+
+    <section class="memories hidden" id="memories">
+      <header class="section-header">
+        <p class="eyebrow">A collection of us</p>
+        <h2>Our Little Memories <span>♡</span></h2>
+        <p>Every moment with you is a memory I want to keep close.</p>
+      </header>
+
+      <div class="gallery">
+        {% for photo in photos %}
+        <figure class="photo-card">
+          <div class="photo-wrap">
+            <img src="{{ url_for('static', filename='images/' + photo.file) }}" alt="A special memory together" loading="lazy">
+          </div>
+          <figcaption>{{ photo.caption }}</figcaption>
+        </figure>
+        {% endfor %}
+      </div>
+
+      <article class="love-letter">
+        <div class="letter-top">♡ &nbsp; A LETTER FOR YOU &nbsp; ♡</div>
+        <div class="letter-flower">🌷</div>
+        <h2>To my Rona Rose</h2>
+        <p class="salutation">Happy 23rd monthsary, baby ko! 😘❤️</p>
+        <p>Another month with you, baby, and I hope many more months and years are waiting for us. I miss you so much, sobra. I can't wait for the day when I can finally be with you again, hold you close, and remind you how much you mean to me.</p>
+        <p>Thank you for everything, baby ko. Thank you for your love, your smiles, and for being someone who makes my days brighter. Please always take care of yourself. I want you safe and happy, because soon, I want to be there to take care of you and make more beautiful memories with you.</p>
+        <p>Never forget to smile, okay? Your smile is one of my favorite things in this world. Even when we're apart, you are always in my heart and in my thoughts.</p>
+        <p>It's you and only you, baby. I may not be perfect, but I will keep choosing you, loving you, and doing my best for us. I can't wait for all the days, months, and years still ahead of us.</p>
+        <p class="closing-line">I love you so much, baby ko. Miss na miss na kita. 😘❤️🥹</p>
+        <p class="signature">Forever yours,<br><span>Kim Wendelle</span> 💗</p>
+        <div class="letter-bottom">HAPPY 23RD MONTHSARY, MY LOVE ♡</div>
+      </article>
+
+      <div class="end-note">
+        <div class="big-heart">♥</div>
+        <h2>Here's to us, baby.</h2>
+        <p>More memories, more laughter, more love.<br>Today, tomorrow, and always. ♡</p>
+        <button class="back-button" id="backToTop">Back to our first page ↑</button>
+      </div>
+    </section>
+  </main>
+
+  <aside class="music-player" aria-label="Music player">
+    <button id="musicToggle" class="music-toggle" aria-label="Play music">▶</button>
+    <div class="music-copy">
+      <strong>A Thousand Years</strong>
+      <span id="musicStatus">Our song · Christina Perri</span>
+    </div>
+    <span class="music-symbol">♫</span>
+  </aside>
+  <audio id="loveSong" loop preload="none">
+    <source src="{{ url_for('static', filename='music/a-thousand-years.mp3') }}" type="audio/mpeg">
+  </audio>
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
